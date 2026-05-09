@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shoaib Murtaza – IT Operations Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --navy:#1B3A5C;--navy-mid:#2C5282;--steel:#4A6FA5;--sky:#EBF4FF;
+    --white:#ffffff;--off:#F7F9FC;--border:#D8E6F3;
+    --text:#1A1A2E;--sub:#4A5568;--muted:#8896A8;
+    --accent:#3182CE;--accent-light:#EBF4FF;
+    --green:#22863A;--green-bg:#F0FFF4;
+    --amber:#B7791F;--amber-bg:#FFFBEB;
+    --tag-bg:#E8F0FE;--tag-text:#2C5282;
+    --font:'DM Sans',sans-serif;--mono:'DM Mono',monospace;
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font);color:var(--text);background:var(--white);font-size:15px;line-height:1.65}
+
+  /* ── NAV ── */
+  nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:58px}
+  .nav-logo{font-size:15px;font-weight:600;color:var(--navy);letter-spacing:-0.3px}
+  .nav-logo span{color:var(--accent)}
+  .nav-links{display:flex;gap:28px}
+  .nav-links a{font-size:13.5px;color:var(--sub);text-decoration:none;font-weight:500;transition:color .2s}
+  .nav-links a:hover{color:var(--navy)}
+  .nav-cta{background:var(--navy);color:#fff;font-size:13px;font-weight:500;padding:8px 18px;border-radius:8px;text-decoration:none;transition:background .2s}
+  .nav-cta:hover{background:var(--steel)}
+
+  /* ── HERO ── */
+  .hero{padding:80px 5% 70px;background:linear-gradient(160deg,#F0F6FF 0%,#ffffff 55%);border-bottom:1px solid var(--border);display:grid;grid-template-columns:1fr auto;align-items:center;gap:48px}
+  .hero-eyebrow{font-size:12px;font-weight:600;letter-spacing:1.5px;color:var(--accent);text-transform:uppercase;margin-bottom:14px}
+  .hero h1{font-size:46px;font-weight:600;line-height:1.1;letter-spacing:-1.5px;color:var(--navy);margin-bottom:16px}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero-sub{font-size:16px;color:var(--sub);max-width:520px;line-height:1.7;margin-bottom:28px}
+  .hero-badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+  .badge{background:var(--tag-bg);color:var(--tag-text);font-size:12px;font-weight:500;padding:5px 12px;border-radius:20px;border:1px solid #C3D9F8}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+  .btn-primary{background:var(--navy);color:#fff;padding:11px 22px;border-radius:9px;font-size:14px;font-weight:500;text-decoration:none;border:none;cursor:pointer;transition:background .2s,transform .1s}
+  .btn-primary:hover{background:var(--steel);transform:translateY(-1px)}
+  .btn-secondary{background:var(--white);color:var(--navy);padding:11px 22px;border-radius:9px;font-size:14px;font-weight:500;text-decoration:none;border:1.5px solid var(--navy);cursor:pointer;transition:all .2s}
+  .btn-secondary:hover{background:var(--sky)}
+  .hero-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:24px;width:220px;flex-shrink:0;box-shadow:0 4px 20px rgba(27,58,92,0.08)}
+  .hero-avatar{width:56px;height:56px;background:var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600;color:#fff;margin-bottom:14px}
+  .hero-card h3{font-size:14px;font-weight:600;color:var(--navy);margin-bottom:3px}
+  .hero-card p{font-size:12px;color:var(--muted);margin-bottom:14px}
+  .hero-stat{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--border);font-size:12px}
+  .hero-stat span:first-child{color:var(--muted)}
+  .hero-stat span:last-child{font-weight:600;color:var(--navy)}
+  .status-dot{display:inline-block;width:7px;height:7px;background:#22C55E;border-radius:50%;margin-right:5px;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+  .avail{font-size:11.5px;color:var(--green);font-weight:500}
+
+  /* ── SECTION WRAPPER ── */
+  section{padding:64px 5%}
+  section:nth-child(even){background:var(--off)}
+  .sec-label{font-size:11px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  .sec-title{font-size:28px;font-weight:600;color:var(--navy);letter-spacing:-0.5px;margin-bottom:6px}
+  .sec-sub{font-size:15px;color:var(--sub);margin-bottom:40px;max-width:560px}
+
+  /* ── SKILLS ── */
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+  .skill-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:18px 20px;transition:box-shadow .2s,transform .2s}
+  .skill-card:hover{box-shadow:0 6px 24px rgba(27,58,92,0.1);transform:translateY(-2px)}
+  .skill-card-icon{font-size:22px;margin-bottom:10px}
+  .skill-card h4{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:6px}
+  .skill-card p{font-size:12.5px;color:var(--sub);line-height:1.5}
+
+  /* ── EXPERIENCE ── */
+  .timeline{position:relative;padding-left:24px}
+  .timeline::before{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--border)}
+  .tl-item{position:relative;margin-bottom:36px}
+  .tl-item:last-child{margin-bottom:0}
+  .tl-dot{position:absolute;left:-21px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--navy);border:2px solid var(--white);box-shadow:0 0 0 2px var(--navy)}
+  .tl-dot.current{background:var(--accent)}
+  .tl-meta{font-size:12px;color:var(--muted);font-weight:500;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+  .tl-badge{background:var(--accent-light);color:var(--accent);font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px}
+  .tl-title{font-size:16px;font-weight:600;color:var(--navy);margin-bottom:3px}
+  .tl-company{font-size:13px;color:var(--steel);margin-bottom:10px}
+  .tl-points{list-style:none;padding:0;display:flex;flex-direction:column;gap:5px}
+  .tl-points li{font-size:13.5px;color:var(--sub);padding-left:14px;position:relative;line-height:1.55}
+  .tl-points li::before{content:'—';position:absolute;left:0;color:var(--border);font-size:12px}
+
+  /* ── PROJECTS ── */
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+  .project-card{background:var(--white);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:box-shadow .2s,transform .2s}
+  .project-card:hover{box-shadow:0 8px 30px rgba(27,58,92,0.12);transform:translateY(-3px)}
+  .project-header{padding:22px 22px 16px;border-bottom:1px solid var(--border)}
+  .project-icon-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+  .project-icon{width:44px;height:44px;border-radius:10px;background:var(--sky);display:flex;align-items:center;justify-content:center;font-size:20px}
+  .project-status{font-size:11px;font-weight:600;padding:4px 10px;border-radius:10px}
+  .status-demo{background:var(--green-bg);color:var(--green)}
+  .status-case{background:var(--amber-bg);color:var(--amber)}
+  .project-header h3{font-size:15.5px;font-weight:600;color:var(--navy);margin-bottom:6px}
+  .project-header p{font-size:13px;color:var(--sub);line-height:1.55}
+  .project-body{padding:16px 22px 20px}
+  .project-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+  .ptag{font-size:11.5px;font-weight:500;padding:3px 9px;border-radius:8px;background:var(--tag-bg);color:var(--tag-text)}
+  .project-metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+  .metric{background:var(--off);border-radius:8px;padding:8px 10px;text-align:center}
+  .metric strong{display:block;font-size:17px;font-weight:600;color:var(--navy)}
+  .metric span{font-size:11px;color:var(--muted)}
+  .project-links{display:flex;gap:8px}
+  .proj-btn{flex:1;text-align:center;padding:8px;border-radius:8px;font-size:12.5px;font-weight:500;text-decoration:none;border:1px solid var(--border);color:var(--navy);background:var(--white);cursor:pointer;transition:background .15s,border-color .15s}
+  .proj-btn:hover{background:var(--sky);border-color:var(--steel)}
+  .proj-btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .proj-btn.primary:hover{background:var(--steel)}
+
+  /* ── CONTACT ── */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .contact-info h3{font-size:22px;font-weight:600;color:var(--navy);margin-bottom:10px;letter-spacing:-0.3px}
+  .contact-info p{font-size:14.5px;color:var(--sub);margin-bottom:24px;line-height:1.65}
+  .contact-detail{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:14px;color:var(--sub)}
+  .contact-detail strong{color:var(--navy);min-width:60px}
+  .contact-detail a{color:var(--accent);text-decoration:none}
+  .contact-detail a:hover{text-decoration:underline}
+  .open-to{background:var(--green-bg);border:1px solid #C6F6D5;border-radius:10px;padding:14px 16px;margin-top:20px}
+  .open-to p{font-size:13px;color:var(--green);font-weight:500;margin:0}
+  .sodexo-card{background:var(--white);border:1.5px solid var(--accent);border-radius:14px;padding:24px}
+  .sodexo-card .lbl{font-size:11px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+  .sodexo-card h4{font-size:18px;font-weight:600;color:var(--navy);margin-bottom:6px;letter-spacing:-0.3px}
+  .sodexo-card .org{font-size:13.5px;color:var(--steel);margin-bottom:14px}
+  .sodexo-card ul{list-style:none;padding:0;margin-bottom:18px;display:flex;flex-direction:column;gap:6px}
+  .sodexo-card ul li{font-size:13px;color:var(--sub);padding-left:14px;position:relative}
+  .sodexo-card ul li::before{content:'✓';position:absolute;left:0;color:var(--green);font-size:11px;top:1px;font-weight:700}
+  .apply-btn{display:block;text-align:center;background:var(--navy);color:#fff;padding:11px;border-radius:9px;font-size:14px;font-weight:500;text-decoration:none;transition:background .2s}
+  .apply-btn:hover{background:var(--steel)}
+
+  /* ── FOOTER ── */
+  footer{background:var(--navy);color:rgba(255,255,255,0.55);text-align:center;padding:24px 5%;font-size:13px}
+  footer strong{color:#fff}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">SM<span>.</span></div>
+  <div class="nav-links">
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="#contact" class="nav-cta">Get in touch</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <div class="hero-eyebrow">IT Operations Manager · Melbourne, VIC</div>
+    <h1>Shoaib<br><em>Murtaza</em></h1>
+    <p class="hero-sub">Enterprise IT operations professional specialising in platform stability, ITIL service management, and building customer-first technical teams.</p>
+    <div class="hero-badges">
+      <span class="badge">Microsoft D365</span>
+      <span class="badge">Azure</span>
+      <span class="badge">ITIL</span>
+      <span class="badge">Jira Service Mgmt</span>
+      <span class="badge">Active Directory</span>
+      <span class="badge">Incident Management</span>
+    </div>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">View open role →</a>
+      <a href="#experience" class="btn-secondary">See experience</a>
+    </div>
+  </div>
+  <div class="hero-card">
+    <div class="hero-avatar">SM</div>
+    <h3>Shoaib Murtaza</h3>
+    <p>IT Operations · 3+ yrs</p>
+    <div class="hero-stat"><span>Resolution rate</span><span>80%+</span></div>
+    <div class="hero-stat"><span>Incidents reduced</span><span>60%</span></div>
+    <div class="hero-stat"><span>Workstations</span><span>50+</span></div>
+    <div style="margin-top:14px"><span class="status-dot"></span><span class="avail">Open to opportunities</span></div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-label">Core competencies</div>
+  <div class="sec-title">Technical skillset</div>
+  <p class="sec-sub">A strong operational foundation across platforms, frameworks, and governance.</p>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-card-icon">☁️</div>
+      <h4>Cloud & Platforms</h4>
+      <p>Microsoft Azure, Dynamics 365, Windows Server, Active Directory, Microsoft 365, Exchange</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🔁</div>
+      <h4>ITSM & Frameworks</h4>
+      <p>ITIL Incident, Problem & Change Management · SLA Management · Root Cause Analysis · Escalation</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🛠️</div>
+      <h4>Support Tools</h4>
+      <p>Jira Service Management, TeamViewer, RDP, Helpdesk ticketing, Runbook documentation</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🌐</div>
+      <h4>Networking</h4>
+      <p>TCP/IP, DNS, DHCP, LAN/WAN · Hardware: desktops, thin clients, POS, printers, mobile</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🛡️</div>
+      <h4>Compliance & Risk</h4>
+      <p>SOC2 awareness, audit support, IS&T policy compliance, risk identification & mitigation</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">👥</div>
+      <h4>Leadership</h4>
+      <p>Team mentoring & development, vendor coordination, stakeholder reporting, continuous improvement</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sec-label">Work history</div>
+  <div class="sec-title">Experience</div>
+  <p class="sec-sub">3+ years across enterprise support, platform operations, and service delivery.</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot current"></div>
+      <div class="tl-meta">Jan 2024 – Present <span class="tl-badge">Current</span></div>
+      <div class="tl-title">IT Operations & Service Delivery Lead</div>
+      <div class="tl-company">Sunrise Intl · Chelsea Heights, VIC</div>
+      <ul class="tl-points">
+        <li>Primary escalation point for critical incidents · 80%+ first-contact resolution rate</li>
+        <li>End-to-end incident, problem & change management via Jira Service Management</li>
+        <li>100% ticket documentation compliance · SLA adherence maintained</li>
+        <li>Reduced repeat contact rates 25% · customer complaints down 15% in 6 months</li>
+      </ul>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-meta">Jan 2021 – Jan 2024</div>
+      <div class="tl-title">IT Support Engineer</div>
+      <div class="tl-company">Skai Worldwide · Islamabad</div>
+      <ul class="tl-points">
+        <li>Reduced recurring software incidents 60% through structured root cause analysis</li>
+        <li>Cut average resolution time 35% via defined escalation & rapid response protocols</li>
+        <li>Produced runbooks reducing repeat incident rates by 40% · accelerated onboarding</li>
+        <li>Deployed & configured 50+ workstations across Windows & Linux environments</li>
+      </ul>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-meta">In progress</div>
+      <div class="tl-title">Master of Information Technology</div>
+      <div class="tl-company">Swinburne University of Technology · Melbourne</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec-label">Featured work</div>
+  <div class="sec-title">Projects</div>
+  <p class="sec-sub">Practical operational work demonstrating platform stability and ITSM capability.</p>
+  <div class="projects-grid">
+
+    <!-- Project 1 -->
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon-row">
+          <div class="project-icon">📉</div>
+          <span class="project-status status-case">Case Study</span>
+        </div>
+        <h3>Incident Reduction Program — Skai Worldwide</h3>
+        <p>Designed and implemented a structured root cause analysis process across Windows and Linux environments, targeting the most recurring failure categories and eliminating them systematically.</p>
+      </div>
+      <div class="project-body">
+        <div class="project-tags">
+          <span class="ptag">Root Cause Analysis</span>
+          <span class="ptag">ITIL</span>
+          <span class="ptag">Windows Server</span>
+          <span class="ptag">Linux</span>
+          <span class="ptag">Runbooks</span>
+        </div>
+        <div class="project-metrics">
+          <div class="metric"><strong>60%</strong><span>Fewer recurring incidents</span></div>
+          <div class="metric"><strong>40%</strong><span>Fewer repeat tickets</span></div>
+          <div class="metric"><strong>35%</strong><span>Faster resolution time</span></div>
+          <div class="metric"><strong>12mo</strong><span>Delivery timeframe</span></div>
+        </div>
+        <p style="font-size:13px;color:var(--sub);margin-bottom:14px;line-height:1.55">Built comprehensive troubleshooting guides and resolution runbooks that became the team's knowledge base — reducing onboarding time and preventing knowledge loss as the team scaled.</p>
+      </div>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon-row">
+          <div class="project-icon">🎯</div>
+          <span class="project-status status-case">Case Study</span>
+        </div>
+        <h3>Service Delivery Transformation — Sunrise Intl</h3>
+        <p>Led a front-to-back overhaul of the customer support operation — introducing structured ticketing, SLA tracking, and a data-driven escalation model across online and in-store channels.</p>
+      </div>
+      <div class="project-body">
+        <div class="project-tags">
+          <span class="ptag">Jira Service Mgmt</span>
+          <span class="ptag">SLA Management</span>
+          <span class="ptag">Change Management</span>
+          <span class="ptag">Vendor Coordination</span>
+          <span class="ptag">eBay Operations</span>
+        </div>
+        <div class="project-metrics">
+          <div class="metric"><strong>80%+</strong><span>First-contact resolution</span></div>
+          <div class="metric"><strong>100%</strong><span>Ticket compliance</span></div>
+          <div class="metric"><strong>25%</strong><span>Fewer repeat contacts</span></div>
+          <div class="metric"><strong>20%</strong><span>CSAT improvement</span></div>
+        </div>
+        <p style="font-size:13px;color:var(--sub);margin-bottom:14px;line-height:1.55">Identified systemic pain points using ticket data, escalated with evidence to management, and implemented process changes that cut repeat contacts across key product lines within six months.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-label">Get in touch</div>
+  <div class="sec-title">Contact & open role</div>
+  <p class="sec-sub">Currently exploring senior IT operations opportunities in Melbourne.</p>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>Let's connect</h3>
+      <p>I'm actively looking for an IT Operations Manager role where I can lead platform stability, drive service excellence, and mentor a technical team.</p>
+      <div class="contact-detail"><strong>Phone</strong> <a href="tel:+61449022063">+61 449 022 063</a></div>
+      <div class="contact-detail"><strong>Email</strong> <a href="mailto:shoaib.murtaza304@gmail.com">shoaib.murtaza304@gmail.com</a></div>
+      <div class="contact-detail"><strong>LinkedIn</strong> <a href="https://linkedin.com/in/shoaib-murtaza-899163219">linkedin.com/in/shoaib-murtaza</a></div>
+      <div class="contact-detail"><strong>Location</strong> Clyde North VIC 3978</div>
+      <div class="open-to">
+        <p><span class="status-dot"></span>Open to full-time permanent roles · Hybrid (VIC preferred)</p>
+      </div>
+    </div>
+    <div>
+      <div class="sodexo-card">
+        <div class="lbl">Currently applying</div>
+        <h4>IT Operations Manager</h4>
+        <div class="org">Sodexo Australia · D365 &amp; Azure</div>
+        <ul>
+          <li>Lead the D365 &amp; Azure Run function</li>
+          <li>Drive operational excellence &amp; SLA delivery</li>
+          <li>Incident, problem &amp; change management</li>
+          <li>Platform stabilisation &amp; continuous improvement</li>
+          <li>Full-time permanent · 3 days office / 2 WFH</li>
+        </ul>
+        <a href="https://www.sodexo.com/careers" class="apply-btn" target="_blank">View role at Sodexo →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>Shoaib Murtaza</strong> · IT Operations Manager · Melbourne, VIC · Built May 2026
+</footer>
+
+</body>
+</html>
